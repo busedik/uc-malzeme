@@ -1,0 +1,213 @@
+:root {
+  --zemin: #e8eff1;      /* buzdolabı kapağı */
+  --yuzey: #ffffff;
+  --murekkep: #17305c;   /* emaye tencere laciverti */
+  --soluk: #4a5d80;
+  --sari: #ffd04a;       /* 1. malzeme */
+  --domates: #ff9a82;    /* 2. malzeme */
+  --yesil: #a9d873;      /* 3. malzeme */
+}
+
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  background: var(--zemin);
+  color: var(--murekkep);
+  font-family: "Bricolage Grotesque", system-ui, sans-serif;
+  font-size: 1rem;
+  line-height: 1.5;
+}
+
+.ust,
+.sayfa {
+  width: min(68rem, 100% - 2rem);
+  margin-inline: auto;
+}
+
+.ust { padding-block: 2rem 1.5rem; }
+
+h1 {
+  margin: 0;
+  font-size: clamp(3rem, 13vw, 6rem);
+  font-weight: 800;
+  line-height: 0.95;
+  letter-spacing: -0.03em;
+}
+
+.ust p {
+  margin: 0.75rem 0 0;
+  max-width: 34ch;
+  font-size: 1.125rem;
+  color: var(--soluk);
+}
+
+h2 { margin: 0 0 0.75rem; font-size: 1.5rem; }
+
+.sayfa {
+  display: grid;
+  gap: 2.5rem;
+  padding-bottom: 3rem;
+}
+
+.sayfa > * { min-width: 0; }
+
+/* Filtre */
+.filtre { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+
+button,
+input,
+textarea { font: inherit; color: inherit; }
+
+button,
+.ekle-link {
+  min-height: 44px;
+  padding: 0.5rem 1rem;
+  border: 2px solid var(--murekkep);
+  border-radius: 999px;
+  background: transparent;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.filtre button[aria-pressed="true"],
+#gonder {
+  background: var(--murekkep);
+  color: var(--yuzey);
+}
+
+.ekle-link {
+  display: inline-flex;
+  align-items: center;
+  margin-top: 1rem;
+  color: inherit;
+  text-decoration: none;
+}
+
+:focus-visible { outline: 3px solid #1d6fe0; outline-offset: 2px; }
+
+/* Liste */
+.durum { margin: 0.75rem 0; color: var(--soluk); }
+.durum:empty { display: none; }
+.durum.hata { color: #a3240f; font-weight: 600; }
+
+.liste {
+  display: grid;
+  gap: 1rem;
+  margin: 1rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.tarif {
+  padding: 1.25rem;
+  background: var(--yuzey);
+  border-radius: 6px;
+  overflow-wrap: anywhere;
+}
+
+.denklem {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.son {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  max-width: 100%;
+}
+
+.malzeme {
+  min-width: 0;
+  padding: 0.25rem 0.7rem;
+  border-radius: 4px;
+  font-weight: 600;
+}
+
+.k-1 { background: var(--sari); }
+.k-2 { background: var(--domates); }
+.k-3 { background: var(--yesil); }
+
+.isaret { font-weight: 800; font-size: 1.25rem; }
+
+.tarif h3 {
+  margin: 0.75rem 0 0.25rem;
+  font-size: 1.75rem;
+  font-weight: 800;
+  line-height: 1.15;
+}
+
+.sure { margin: 0 0 0.5rem; color: var(--soluk); font-weight: 600; }
+
+.yapilis { margin: 0; max-width: 65ch; }
+
+/* Form */
+.form-alani {
+  align-self: start;
+  padding: 1.25rem;
+  background: var(--yuzey);
+  border-top: 10px solid var(--murekkep);
+  border-radius: 6px;
+}
+
+.not { margin: 0 0 1rem; color: var(--soluk); }
+
+form { display: grid; gap: 0.9rem; }
+
+fieldset {
+  display: grid;
+  gap: 0.5rem;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+legend { padding: 0; margin-bottom: 0.4rem; font-weight: 600; }
+
+label { display: grid; gap: 0.25rem; font-weight: 600; }
+
+input,
+textarea {
+  width: 100%;
+  min-height: 44px;
+  padding: 0.55rem 0.7rem;
+  border: 2px solid #aab8cf;
+  border-radius: 4px;
+  background: var(--yuzey);
+  font-weight: 400;
+}
+
+textarea { resize: vertical; }
+
+.kutu {
+  padding: 0.5rem;
+  border-radius: 4px;
+  font-size: 0.9rem;
+}
+
+.kutu input { border-color: transparent; font-size: 1rem; }
+
+.k1 { background: var(--sari); }
+.k2 { background: var(--domates); }
+.k3 { background: var(--yesil); }
+
+#gonder:disabled { opacity: 0.6; cursor: wait; }
+
+/* Geniş ekran: liste solda, form sağda */
+@media (min-width: 56rem) {
+  .sayfa {
+    grid-template-columns: minmax(0, 1fr) 22rem;
+    align-items: start;
+  }
+  .ekle-link { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}

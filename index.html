@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>3 Malzeme: öğrenci evi tarifleri</title>
+  <meta name="description" content="En fazla 3 malzemeyle yapılan öğrenci evi tarifleri.">
+  <link rel="icon" href="data:,">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="ust">
+    <h1>3 Malzeme</h1>
+    <p>Dolapta üç şey varsa akşam yemeği var demektir.</p>
+    <a class="ekle-link" href="#ekle">Tarif ekle</a>
+  </header>
+
+  <main class="sayfa">
+    <section class="liste-alani" aria-labelledby="liste-baslik">
+      <h2 id="liste-baslik">Tarifler</h2>
+
+      <div class="filtre" role="group" aria-label="Süreye göre süz">
+        <button type="button" data-sure="180" aria-pressed="true">Hepsi</button>
+        <button type="button" data-sure="10" aria-pressed="false">10 dakikaya kadar</button>
+        <button type="button" data-sure="20" aria-pressed="false">20 dakikaya kadar</button>
+      </div>
+
+      <p id="liste-durum" class="durum" role="status">Tarifler yükleniyor…</p>
+      <ul id="liste" class="liste"></ul>
+    </section>
+
+    <section id="ekle" class="form-alani" aria-labelledby="form-baslik">
+      <h2 id="form-baslik">Tarif ekle</h2>
+      <p class="not">Tuz, su, yağ ve baharat malzeme sayılmaz.</p>
+
+      <form id="form">
+        <fieldset>
+          <legend>Malzemeler</legend>
+          <label class="kutu k1">
+            <span>1. malzeme</span>
+            <input name="malzeme1" maxlength="30" required autocomplete="off" placeholder="Yumurta">
+          </label>
+          <label class="kutu k2">
+            <span>2. malzeme (istersen)</span>
+            <input name="malzeme2" maxlength="30" autocomplete="off" placeholder="Domates">
+          </label>
+          <label class="kutu k3">
+            <span>3. malzeme (istersen)</span>
+            <input name="malzeme3" maxlength="30" autocomplete="off" placeholder="Biber">
+          </label>
+        </fieldset>
+
+        <label>
+          <span>Yemeğin adı</span>
+          <input name="ad" minlength="2" maxlength="60" required autocomplete="off" placeholder="Menemen">
+        </label>
+
+        <label>
+          <span>Kaç dakika sürer?</span>
+          <input name="sure_dk" type="number" inputmode="numeric" min="1" max="180" required placeholder="15">
+        </label>
+
+        <label>
+          <span>Yapılışı</span>
+          <textarea name="yapilis" rows="4" minlength="10" maxlength="500" required placeholder="İki üç cümle yeter."></textarea>
+        </label>
+
+        <button type="submit" id="gonder">Tarifi ekle</button>
+        <p id="form-durum" class="durum" role="status"></p>
+      </form>
+    </section>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="script.js"></script>
+</body>
+</html>
